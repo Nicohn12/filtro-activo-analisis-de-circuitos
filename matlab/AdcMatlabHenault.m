@@ -112,6 +112,9 @@ end
 
 % EJERCICIO 7 (FIGURAS 9,10,11,12,13,14,15,16)
 
+script_dir = fileparts(mfilename('fullpath'));
+datos_dir = fullfile(script_dir, '..', 'simulacion', 'datos');
+
 % Para ver los graficos de 1hz, 636hz o 10khz, cambiar aca la frecuencia
 frecuencia = 1; 
 
@@ -134,7 +137,7 @@ u_entrada = sin(2 * pi * frecuencia * t_matlab);
 
 
 % aca cambiar el nombre por la señal txt exportada desde ltspice que queres evaluar 
-fid = fopen('seno1hz.txt', 'r'); 
+fid = fopen(fullfile(datos_dir, 'seno1hz.txt'), 'r'); 
 
 datos_crudos = textscan(fid, '%f %f', 'HeaderLines', 1);
 fclose(fid);
@@ -187,7 +190,7 @@ u_entrada = sign(sin(2 * pi * frecuencia * t_matlab));
 
 
 % aca cambiar este nombre por el archivo .txt exportado desde ltspice 
-fid = fopen('cuadrada636hz.txt', 'r'); 
+fid = fopen(fullfile(datos_dir, 'cuadrada636hz.txt'), 'r'); 
 
 datos_crudos = textscan(fid, '%f %f', 'HeaderLines', 1);
 fclose(fid);
@@ -222,7 +225,7 @@ t_matlab = 0 : 1e-5 : 0.015;
 [y_matlab, t_out] = step(H_norm, t_matlab); 
 
 
-fid = fopen('escalon.txt', 'r'); 
+fid = fopen(fullfile(datos_dir, 'escalon.txt'), 'r'); 
 
 datos_crudos = textscan(fid, '%f %f', 'HeaderLines', 1);
 fclose(fid);
@@ -261,9 +264,9 @@ xlim([0 0.015]);
 mag_teo_db = 20*log10(squeeze(mag_teo));
 phase_teo_deg = squeeze(phase_teo);
 
-fid = fopen('dfs-sdv.txt', 'r');
+fid = fopen(fullfile(datos_dir, 'bode.txt'), 'r');
 
-datos_crudos = textscan(fid, '%f %f %f', 'HeaderLines', 1);
+datos_crudos = textscan(fid, '%f %f %f');
 fclose(fid);
 
 freq_spice_hz = datos_crudos{1};   

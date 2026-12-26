@@ -15,6 +15,29 @@ En este trabajo se diseña, analiza y valida un **filtro activo pasa-bajos de te
 - Síntesis en cascada (inversor generalizado + Sallen-Key + inversor de ganancia unitaria) y normalización a valores comerciales.
 - Validación numérica y superposición entre el modelo teórico en **MATLAB** y la simulación circuital física en **LTSpice**.
 
+## Estructura del Repositorio
+
+```text
+filtro-activo-analisis-de-circuitos/
+├── informe/
+│   └── TP_ADC_HENAULT.pdf
+├── matlab/
+│   └── AdcMatlabHenault.m
+├── simulacion/
+│   ├── dfs-sdv.asc
+│   └── datos/
+│       ├── bode.txt
+│       ├── cuadrada1hz.txt
+│       ├── cuadrada636hz.txt
+│       ├── cuadrada10k.txt
+│       ├── escalon.txt
+│       ├── seno1hz.txt
+│       ├── seno636hz.txt
+│       └── seno10k.txt
+├── .gitignore
+└── README.md
+```
+
 ## Funciones de Transferencia
 
 ### Modelo ideal
@@ -48,32 +71,23 @@ Todos los errores sistemáticos por normalización se mantienen por debajo del `
 
 ## Archivos del Repositorio
 
-| Archivo | Descripción |
+| Ruta | Descripción |
 | --- | --- |
-| `TP_ADC_HENAULT.pdf` | Informe completo del Trabajo Práctico Integrador |
-| `AdcMatlabHenault.m` | Script MATLAB: respuestas analíticas, ideal vs. normalizada y superposición MATLAB vs. LTSpice |
-| `dfs-sdv.asc` | Esquemático LTSpice del filtro completo (con `.SUBCKT TL081` embebido) |
-| `bode.txt` | Respuesta en frecuencia exportada de LTSpice (frecuencia, magnitud en dB, fase en grados) |
-| `escalon.txt` | Respuesta al escalón unitario exportada de LTSpice |
-| `seno1hz.txt` | Respuesta a señal senoidal de 1 Hz (LTSpice) |
-| `seno636hz.txt` | Respuesta a señal senoidal de 636 Hz (LTSpice) |
-| `seno10k.txt` | Respuesta a señal senoidal de 10 kHz (LTSpice) |
-| `cuadrada1hz.txt` | Respuesta a onda cuadrada de 1 Hz (LTSpice) |
-| `cuadrada636hz.txt` | Respuesta a onda cuadrada de 636 Hz (LTSpice) |
-| `cuadrada10k.txt` | Respuesta a onda cuadrada de 10 kHz (LTSpice) |
+| [informe/TP_ADC_HENAULT.pdf](informe/TP_ADC_HENAULT.pdf) | Informe completo del Trabajo Práctico Integrador |
+| [matlab/AdcMatlabHenault.m](matlab/AdcMatlabHenault.m) | Script MATLAB: respuestas analíticas, ideal vs. normalizada y superposición MATLAB vs. LTSpice |
+| [simulacion/dfs-sdv.asc](simulacion/dfs-sdv.asc) | Esquemático LTSpice del filtro completo (con `.SUBCKT TL081` embebido) |
+| [simulacion/datos/](simulacion/datos/) | Respuestas exportadas de LTSpice (`bode.txt`, `escalon.txt`, `seno*.txt`, `cuadrada*.txt`) |
 
 ## Cómo Reproducir las Simulaciones
 
 ### LTSpice
 
-1. Abrir `dfs-sdv.asc` directamente en LTSpice.
-2. El modelo macromodelo `.SUBCKT TL081` ya está embebido en el esquemático, por lo que no se requieren librerías externas.
+1. Abrir [simulacion/dfs-sdv.asc](simulacion/dfs-sdv.asc) directamente en LTSpice.
+2. El macromodelo `.SUBCKT TL081` ya está embebido en el esquemático, por lo que no se requieren librerías externas.
 3. Ejecutar la simulación `.tran` (o descomentar `.ac dec 100 1 10k` para el análisis en frecuencia).
 
 ### MATLAB
 
 1. Asegurarse de tener instalado el **Control System Toolbox** (`tf`, `bode`, `step`, `impulse`, `lsim`).
-2. Establecer la raíz del repositorio como directorio de trabajo y ejecutar `AdcMatlabHenault.m`.
-3. **Notas sobre el script:**
-   - Para comparar otras frecuencias en las secciones senoidal y cuadrada, modificar la variable `frecuencia` (`1`, `636` o `10000`) y el nombre del archivo `.txt` pasado a `fopen(...)`.
-   - En la línea 264 el script abre `'dfs-sdv.txt'` con `'HeaderLines', 1`, mientras que el archivo de Bode exportado en el repositorio se llama `bode.txt` y no tiene línea de encabezado.
+2. Ejecutar [matlab/AdcMatlabHenault.m](matlab/AdcMatlabHenault.m) directamente; el script resuelve automáticamente la ruta a `simulacion/datos/`.
+3. Para comparar otras frecuencias en las secciones senoidal y cuadrada, modificar la variable `frecuencia` (`1`, `636` o `10000`) y el nombre del archivo `.txt` pasado a `fullfile(datos_dir, ...)`.
