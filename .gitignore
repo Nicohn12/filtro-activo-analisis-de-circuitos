@@ -1,0 +1,20 @@
+# Archivos temporales y resultados binarios de LTSpice
+*.raw
+*.op.raw
+*.log
+*.net
+*.fft
+*.plt
+*.db
+
+# Borradores no pertenecientes al TP
+Draft*.asc
+
+# Archivo empaquetado duplicado
+*.zip
+
+# Temporales de MATLAB y sistema operativo
+*.asv
+*.m~
+.DS_Store
+Thumbs.db
